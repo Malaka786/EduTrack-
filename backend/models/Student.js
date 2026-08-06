@@ -20,7 +20,7 @@ const studentSchema = new mongoose.Schema({
   grade: {
     type: Number,
     required: [true, 'Grade is required'],
-    enum: [9, 10, 11]
+    enum: [8, 9, 10, 11]
   },
   batch: {
     type: mongoose.Schema.Types.ObjectId,
