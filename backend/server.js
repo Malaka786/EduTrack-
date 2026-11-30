@@ -7,8 +7,7 @@ const { errorHandler, notFound } = require('./middleware/errorMiddleware');
 
 dotenv.config();
 
-// Connect Database
-connectDB();
+
 
 const app = express();
 
@@ -43,6 +42,19 @@ app.use(errorHandler);
 
 const PORT = process.env.PORT || 5000;
 
-app.listen(PORT, () => {
-  console.log(`EduTrack Server running in ${process.env.NODE_ENV || 'development'} mode on port ${PORT}`);
-});
+const startServer = async () => {
+  try {
+    await connectDB();
+
+    app.listen(PORT, '0.0.0.0', () => {
+      console.log(
+        `EduTrack Server running in ${process.env.NODE_ENV || 'development'} mode on port ${PORT}`
+      );
+    });
+  } catch (error) {
+    console.error('Failed to start server:', error.message);
+    process.exit(1);
+  }
+};
+
+startServer();
